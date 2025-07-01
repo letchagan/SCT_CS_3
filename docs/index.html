@@ -1,70 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Password Strength Checker</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            padding: 40px;
-            display: flex;
-            justify-content: center;
-        }
-        .container {
-            background: white;
-            padding: 30px 40px;
-            border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
-            width: 100%;
-            max-width: 500px;
-        }
-        h1 {
-            text-align: center;
-        }
-        input[type="password"], button {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            font-size: 16px;
-        }
-        .result {
-            font-weight: bold;
-            padding: 10px;
-            margin-top: 10px;
-            text-align: center;
-            border-radius: 5px;
-        }
-        ul {
-            list-style: none;
-            padding: 0;
-        }
-        li {
-            padding: 5px 0;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <title>Password Strength Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 500px;
+    }
+    h1 {
+      text-align: center;
+    }
+    input[type="password"], button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .result {
+      font-weight: bold;
+      padding: 10px;
+      margin-top: 10px;
+      text-align: center;
+      border-radius: 5px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      padding: 5px 0;
+    }
+    .green { color: green; }
+    .orange { color: orange; }
+    .red { color: red; }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🔐 Password Strength Checker</h1>
+  <div class="container">
+    <h1>🔐 Password Strength Checker</h1>
+    <input type="password" id="password" placeholder="Enter your password..." oninput="checkStrength()">
+    <div id="strengthText" class="result"></div>
+    <h3>Checklist:</h3>
+    <ul>
+      <li id="length">❌ Length ≥ 8</li>
+      <li id="uppercase">❌ Has Uppercase</li>
+      <li id="lowercase">❌ Has Lowercase</li>
+      <li id="number">❌ Has Number</li>
+      <li id="special">❌ Has Special Symbol</li>
+    </ul>
+  </div>
 
-        <form>
-            <input type="password" placeholder="Enter your password..." disabled>
-            <button type="submit" disabled>Check Strength</button>
-        </form>
+  <script>
+    function checkStrength() {
+      const pwd = document.getElementById("password").value;
+      const strengthText = document.getElementById("strengthText");
 
-        <div class="result" style="color: green;">
-            Password Strength: Strong
-        </div>
+      let passed = 0;
 
-        <h3>Checklist:</h3>
-        <ul>
-            <li>✅ Length ≥ 8</li>
-            <li>✅ Has Uppercase</li>
-            <li>✅ Has Lowercase</li>
-            <li>✅ Has Number</li>
-            <li>✅ Has Special Symbol</li>
-        </ul>
-    </div>
+      // Rules
+      const length = pwd.length >= 8;
+      const uppercase = /[A-Z]/.test(pwd);
+      const lowercase = /[a-z]/.test(pwd);
+      const number = /[0-9]/.test(pwd);
+      const special = /[!@#$%^&*(),.?":{}|<>]/.test(pwd);
+
+      // Update checklist
+      document.getElementById("length").textContent = (length ? "✅" : "❌") + " Length ≥ 8";
+      document.getElementById("uppercase").textContent = (uppercase ? "✅" : "❌") + " Has Uppercase";
+      document.getElementById("lowercase").textContent = (lowercase ? "✅" : "❌") + " Has Lowercase";
+      document.getElementById("number").textContent = (number ? "✅" : "❌") + " Has Number";
+      document.getElementById("special").textContent = (special ? "✅" : "❌") + " Has Special Symbol";
+
+      passed = [length, uppercase, lowercase, number, special].filter(Boolean).length;
+
+      // Display strength
+      if (passed <= 2) {
+        strengthText.textContent = "Password Strength: Weak";
+        strengthText.className = "result red";
+      } else if (passed === 3 || passed === 4) {
+        strengthText.textContent = "Password Strength: Medium";
+        strengthText.className = "result orange";
+      } else {
+        strengthText.textContent = "Password Strength: Strong";
+        strengthText.className = "result green";
+      }
+    }
+  </script>
 </body>
 </html>
