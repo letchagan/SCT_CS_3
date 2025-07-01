@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,22 +47,24 @@
 <body>
     <div class="container">
         <h1>🔐 Password Strength Checker</h1>
-        <form method="POST">
-            <input type="password" name="password" placeholder="Enter your password..." value="{{ password }}" required>
-            <button type="submit">Check Strength</button>
+
+        <form>
+            <input type="password" placeholder="Enter your password..." disabled>
+            <button type="submit" disabled>Check Strength</button>
         </form>
 
-        {% if strength %}
-        <div class="result" style="color: {{ color }};">
-            Password Strength: {{ strength }}
+        <div class="result" style="color: green;">
+            Password Strength: Strong
         </div>
+
         <h3>Checklist:</h3>
         <ul>
-            {% for rule, passed in checklist.items() %}
-                <li>{{ "✅" if passed else "❌" }} {{ rule }}</li>
-            {% endfor %}
+            <li>✅ Length ≥ 8</li>
+            <li>✅ Has Uppercase</li>
+            <li>✅ Has Lowercase</li>
+            <li>✅ Has Number</li>
+            <li>✅ Has Special Symbol</li>
         </ul>
-        {% endif %}
     </div>
 </body>
 </html>
