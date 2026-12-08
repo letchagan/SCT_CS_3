@@ -1,4 +1,5 @@
 
+import os
 from flask import Flask, render_template, request
 import re
 
@@ -42,4 +43,6 @@ def index():
     return render_template("index.html", strength=strength, color=color, checklist=checklist, password=password)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # The Werkzeug debugger allows arbitrary code execution, so keep it off
+    # unless explicitly enabled for local development (FLASK_DEBUG=1).
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
